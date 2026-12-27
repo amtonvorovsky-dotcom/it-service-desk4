@@ -1,0 +1,17 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> test
+> playwright test
+
+
+Running 3 tests using 1 worker
+
+(node:110) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:110) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 tests/service-desk.spec.ts:3:5 › создание, сохранение после обновления, изменение статуса и удаление (1.6s)
+  ✓  2 tests/service-desk.spec.ts:33:5 › поиск, пустой результат и восстановление после сетевого сбоя (924ms)
+  ✓  3 tests/service-desk.spec.ts:48:5 › валидация формы и неизвестный адрес (746ms)
+
+  3 passed (5.0s)

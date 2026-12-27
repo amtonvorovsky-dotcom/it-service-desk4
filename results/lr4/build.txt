@@ -1,0 +1,17 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> it-service-desk-frontend@0.0.0 build
+> ng build
+
+❯ Building...
+✔ Building...
+Initial chunk files | Names         |  Raw size | Estimated transfer size
+main-YRTBKPTH.js    | main          | 341.66 kB |                86.40 kB
+styles-7CJKNN5Z.css | styles        |   9.67 kB |                 2.43 kB
+
+                    | Initial total | 351.33 kB |                88.83 kB
+
+Application bundle generation complete. [7.072 seconds] - 2026-12-27T13:19:44.074Z
+
+Output location: frontend/dist/frontend
+

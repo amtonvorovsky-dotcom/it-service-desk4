@@ -1,0 +1,32 @@
+npm warn Unknown env config "http-proxy". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.
+
+> it-service-desk-frontend@0.0.0 test
+> ng test --watch=false --watch=false
+
+❯ Building...
+✔ Building...
+Initial chunk files                           | Names                                      |  Raw size
+spec-app-pages-ticket-form-ticket-form.js     | spec-app-pages-ticket-form-ticket-form     |  22.05 kB | 
+spec-app-pages-ticket-detail-ticket-detail.js | spec-app-pages-ticket-detail-ticket-detail |  20.64 kB | 
+spec-app-pages-tickets-tickets.js             | spec-app-pages-tickets-tickets             |  19.25 kB | 
+styles.css                                    | styles                                     |  12.56 kB | 
+chunk-RSTWSNOR.js                             | -                                          |   4.75 kB | 
+chunk-R3PU5SQG.js                             | -                                          |   2.55 kB | 
+spec-app-services-tickets-api.js              | spec-app-services-tickets-api              |   2.20 kB | 
+init-testbed.js                               | init-testbed                               |   1.21 kB | 
+vitest-mock-patch.js                          | vitest-mock-patch                          | 974 bytes | 
+chunk-GDO6ULBV.js                             | -                                          | 283 bytes | 
+
+                                              | Initial total                              |  86.47 kB
+
+Application bundle generation complete. [2.556 seconds] - 2026-12-27T13:19:33.663Z
+
+
+ RUN  v4.1.11 frontend
+
+
+ Test Files  4 passed (4)
+      Tests  10 passed (10)
+   Start at  16:19:33
+   Duration  2.19s (transform 600ms, setup 2.07s, import 1.11s, tests 484ms, environment 3.44s)
+

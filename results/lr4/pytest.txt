@@ -1,0 +1,5 @@
+Test database selected: service_desk_course_test
+..............................................                           [100%]
+46 passed in 3.49s
+..............                                                           [100%]
+14 passed, 32 deselected in 2.62s

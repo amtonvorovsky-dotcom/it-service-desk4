@@ -1,0 +1,48 @@
+Протокол проверки в Chromium. Первый DELETE с ответом 503 смоделирован в браузере. Повторный DELETE отправлен в Flask.
+
+Flask PID 78 GET /api/health 200 storage=mysql
+GET http://localhost:4200/api/tickets?q= 200 application/json
+GET http://localhost:4200/api/tickets?q=&scope=open 200 application/json
+GET http://localhost:4200/api/tickets?q=&status=in_progress 200 application/json
+GET http://localhost:4200/api/tickets?q=%D0%BF%D1%80%D0%BE%D0%B5%D0%BA%D1%82%D0%BE%D1%80&status=in_progress 200 application/json
+GET http://localhost:4200/api/equipment 200 application/json
+title = 'АБ' after trim = 'АБ' POST count = 0
+title = '    ' after trim = '' POST count = 0
+Direct POST /api/tickets 400 {'error': {'code': 'VALIDATION_ERROR', 'message': 'Длина title: от 3 до 120 символов.'}}
+Chromium breakpoint: save
+this.form.getRawValue().equipmentId = 101
+input.equipmentId = 101
+typeof input.equipmentId = number
+POST http://localhost:4200/api/tickets 201 application/json
+{"title":"Настроить рабочее место","description":"Установить редактор кода в аудитории 204.","equipmentId":101}
+GET http://localhost:4200/api/tickets/6 200 application/json
+GET http://localhost:4200/api/tickets/6/events 200 application/json
+POST response {'createdAt': '2026-12-27T13:20:43.368136Z', 'description': 'Установить редактор кода в аудитории 204.', 'equipmentId': 101, 'equipmentName': 'Рабочая станция Lenovo ThinkCentre', 'id': 6, 'inventoryNumber': 'PC-0204-01', 'status': 'new', 'title': 'Настроить рабочее место', 'updatedAt': '2026-12-27T13:20:43.368136Z'}
+GET http://localhost:4200/api/equipment 200 application/json
+GET http://localhost:4200/api/tickets/6 200 application/json
+PATCH http://localhost:4200/api/tickets/6 200 application/json
+{"title":"Настроить рабочее место","description":"Редактор установлен. Осталось проверить доступ к сети.","equipmentId":101,"status":"in_progress"}
+GET http://localhost:4200/api/tickets/6 200 application/json
+GET http://localhost:4200/api/tickets/6/events 200 application/json
+Flask PID 78 stopped
+Flask PID 161 GET /api/health 200 storage=mysql
+GET http://localhost:4200/api/tickets/6 200 application/json
+GET after restart: JSON == PATCH response: True
+GET http://localhost:4200/api/tickets/6/events 200 application/json
+GET http://localhost:4200/api/stats 200 application/json
+GET http://localhost:4200/api/tickets?q=&scope=open 200 application/json
+GET http://localhost:4200/api/equipment 200 application/json
+GET http://localhost:4200/api/tickets/6 200 application/json
+GET http://localhost:4200/api/tickets/6/events 200 application/json
+DELETE http://localhost:4200/api/tickets/6 503 application/json
+DELETE http://localhost:4200/api/tickets/6 204 text/html; charset=utf-8
+GET http://localhost:4200/api/tickets?q= 200 application/json
+DELETE retry: 204 GET deleted: 404
+GET http://localhost:4200/api/tickets/999999 404 application/json
+GET http://localhost:4200/api/tickets/999999/events 404 application/json
+Flask PID 161 stopped
+GET http://localhost:4200/api/tickets?q= 500 text/plain
+offline Нет связи с сервером. Проверьте подключение и повторите попытку. Повторить
+Flask PID 164 GET /api/health 200 storage=mysql
+GET http://localhost:4200/api/tickets?q= 200 application/json
+Flask PID 164 stopped
